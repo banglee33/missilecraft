@@ -7,11 +7,20 @@
 <meta name="description" content="로봇을 조종해 몹을 물리치고 31단계 최종 보스를 잡는 웹 게임. 만든이 뚜민">
 <meta name="author" content="뚜민">
 <meta name="theme-color" content="#0b1020">
+<meta property="og:type" content="website">
 <meta property="og:title" content="미사일 크래프트">
 <meta property="og:description" content="로봇을 조종해 몹을 물리치고 31단계 최종 보스를 잡는 웹 게임 · 만든이 뚜민">
+<meta property="og:image" content="thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Cpath d='M14 46 L46 14' stroke='%234ee6ff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M46 14 L52 12 L50 18 Z' fill='%23ffd04a'/%3E%3Ccircle cx='18' cy='42' r='6' fill='%23ff7a3d'/%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Cpath d='M14 46 L46 14' stroke='%234ee6ff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M46 14 L52 12 L50 18 Z' fill='%23ffd04a'/%3E%3Ccircle cx='18' cy='42' r='6' fill='%23ff7a3d'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="미사일 크래프트">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -94,7 +103,7 @@ table.rec tr.me td{background:rgba(78,230,255,.12)}table.rec b.clr{color:#ffd04a
 <script>
 {
 'use strict';
-const VERSION='261129.02';
+const VERSION='261129.04';
 const cv=document.getElementById('c'),ov=document.getElementById('ov'),toastEl=document.getElementById('toast');
 let ctx=cv.getContext('2d');const mainCtx=ctx;
 let DPR=1,CW=1,CH=1,S=1,VW=1,VH=1;
@@ -1043,7 +1052,24 @@ function drawFx(){
 
 /* ---------- 그리기: 화면 버튼과 정보 ---------- */
 function heartPath(x,y,s){ctx.beginPath();ctx.moveTo(x,y+s*.3);ctx.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);ctx.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.75,x,y+s);ctx.bezierCurveTo(x,y+s*.75,x+s*.5,y+s*.6,x+s*.5,y+s*.3);ctx.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);ctx.closePath()}
-const FB=['pause','bag','shop','map','settings'];
+/* 전체화면 · 앱 설치 */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const FS_OK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+const isApp=()=>{try{return matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function toggleFull(){
+ if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+ const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(!rq)return;
+ try{const r=rq.call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>toast('전체화면을 켤 수 없어요'))}catch(e){toast('전체화면을 켤 수 없어요')}
+}
+const showFullBtn=()=>FS_OK&&!isApp();
+['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{resize();if(ov.classList.contains('on')&&ov.querySelector('[data-a="full"]'))ov.querySelectorAll('[data-a="full"]').forEach(b=>b.textContent=fsEl()?'전체화면 끄기':'전체화면')}));
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(phase==='title'&&ov.classList.contains('on'))showTitle()});
+window.addEventListener('appinstalled',()=>{installEvt=null;toast('앱으로 설치했어요!');if(phase==='title')showTitle()});
+const canInstall=()=>!isApp()&&(installEvt||isIOS);
+if('serviceWorker' in navigator&&/^https:|^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const FBL=()=>showFullBtn()?['pause','bag','shop','settings','full']:['pause','bag','shop','settings'];
 const fbPos=i=>({x:38,y:40+i*50,r:20});
 const joyPos=()=>({x:104,y:VH-104,r:66});
 const firePos=()=>({x:VW-100,y:VH-100,r:50});
@@ -1060,7 +1086,7 @@ function icon(k,x,y){
  if(k==='pause'){ctx.fillRect(x-6,y-7,4,14);ctx.fillRect(x+2,y-7,4,14)}
  else if(k==='bag'){rr(x-8,y-4,16,12,3);ctx.stroke();ctx.beginPath();ctx.arc(x,y-4,4.5,Math.PI,0);ctx.stroke()}
  else if(k==='shop'){ctx.beginPath();ctx.moveTo(x-10,y-7);ctx.lineTo(x-6,y-7);ctx.lineTo(x-3,y+4);ctx.lineTo(x+8,y+4);ctx.lineTo(x+10,y-3);ctx.lineTo(x-5,y-3);ctx.stroke();ctx.beginPath();ctx.arc(x-2,y+8,1.8,0,TAU);ctx.arc(x+7,y+8,1.8,0,TAU);ctx.fill()}
- else if(k==='map'){ctx.beginPath();ctx.moveTo(x-9,y-6);ctx.lineTo(x-3,y-8);ctx.lineTo(x+3,y-6);ctx.lineTo(x+9,y-8);ctx.lineTo(x+9,y+6);ctx.lineTo(x+3,y+8);ctx.lineTo(x-3,y+6);ctx.lineTo(x-9,y+8);ctx.closePath();ctx.stroke();ctx.beginPath();ctx.moveTo(x-3,y-8);ctx.lineTo(x-3,y+6);ctx.moveTo(x+3,y-6);ctx.lineTo(x+3,y+8);ctx.stroke()}
+ else if(k==='full'){const o=fsEl()?-1:1,a=8,b=3;ctx.beginPath();for(const[sx,sy]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const cx=x+sx*a,cy=y+sy*a;if(o>0){ctx.moveTo(cx,cy-sy*5);ctx.lineTo(cx,cy);ctx.lineTo(cx-sx*5,cy)}else{const ix=x+sx*b,iy=y+sy*b;ctx.moveTo(ix,iy+sy*5);ctx.lineTo(ix,iy);ctx.lineTo(ix+sx*5,iy)}}ctx.stroke()}
  else if(k==='settings'){ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.stroke();for(let i=0;i<8;i++){const a=i*TAU/8;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*7,y+Math.sin(a)*7);ctx.lineTo(x+Math.cos(a)*10,y+Math.sin(a)*10);ctx.stroke()}}
 }
 function panel(x,y,w,h){ctx.fillStyle='rgba(8,14,34,.72)';rr(x,y,w,h,12);ctx.fill();ctx.strokeStyle='rgba(78,230,255,.35)';ctx.lineWidth=1.5;ctx.stroke()}
@@ -1097,7 +1123,7 @@ function drawStatus(){
 }
 function drawHUD(){
  // 기능 버튼
- FB.forEach((k,i)=>{const p=fbPos(i);ctx.fillStyle='rgba(8,14,34,.75)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fill();ctx.strokeStyle='rgba(78,230,255,.55)';ctx.lineWidth=2;ctx.stroke();icon(k,p.x,p.y)});
+ FBL().forEach((k,i)=>{const p=fbPos(i);ctx.fillStyle='rgba(8,14,34,.75)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fill();ctx.strokeStyle='rgba(78,230,255,.55)';ctx.lineWidth=2;ctx.stroke();icon(k,p.x,p.y)});
  // 하트
  const n=Math.ceil(run.maxHp/2),hs=VW<600?15:VW<700?16:18,gap=hs+4,per=VW<600?9:VW<700?11:13;
  for(let i=0;i<n;i++){const row=Math.floor(i/per),col=i%per,inRow=Math.min(per,n-row*per);
@@ -1234,6 +1260,7 @@ function showTitle(){
  <p class="big">로봇을 움직여 몹을 물리치고, 31단계 최종 보스를 잡아요!</p>
  <div class="stats">${save.player?`<span class="chip">플레이어 <b>${esc(save.player)}</b></span>`:''}<span class="chip">돈 <b>${won(save.money)}</b></span><span class="chip">부품 <b>${save.parts.length}</b>/30</span><span class="chip">최고 <b>${save.best}</b>단계</span><span class="chip">출전 <b>${myRobot().name}</b></span><span class="chip">난이도 <b>${(DIFF[save.diff]||DIFF.normal).name}</b></span><span class="chip">잡은 몹 <b>${save.kills.toLocaleString('ko-KR')}</b></span>${save.cleared?`<span class="chip">엔딩 <b>${save.cleared}</b>번</span>`:''}</div>
  <div class="btns">${r?`<button class="b" data-a="cont">${r.stage}단계 이어하기</button>`:''}<button class="b${r?' alt':''}" data-a="start">${r?'1단계부터 새로':'게임 시작'}</button><button class="b alt" data-a="help">조작법</button><button class="b alt" data-a="shop">상점</button><button class="b alt" data-a="dex">몹 도감</button><button class="b alt" data-a="records">기록</button><button class="b warn" data-a="resetAsk">초기화</button></div>
+ ${showFullBtn()||canInstall()?`<div class="btns">${showFullBtn()?`<button class="b alt" data-a="full">${fsEl()?'전체화면 끄기':'전체화면'}</button>`:''}${canInstall()?'<button class="b alt" data-a="install">앱으로 설치</button>':''}</div>`:''}
  ${CW<CH?'<p class="tiny">휴대폰은 가로로 돌리면 더 넓게 보여요.</p>':''}
  <p class="tiny">버전 ${VERSION} · 만든이 뚜민</p>`);
 }
@@ -1244,6 +1271,8 @@ function showHelp(back){
  <div><span>방향</span><span>로봇은 마지막으로 움직인 방향으로 쏴요</span></div>
  <div><span>스킬</span><span>발사 버튼 위 동그라미 · 숫자 1, 2, 3. 번개와 폭탄은 스킬을 누르고 화면을 눌러요</span></div>
  <div><span>멈추기</span><span>왼쪽 위 첫 번째 버튼 · Esc</span></div>
+ <div><span>지도</span><span>오른쪽 위 작은 지도를 누르면 크게 보여요 · M</span></div>
+ ${FS_OK?'<div><span>전체화면</span><span>왼쪽 위 마지막 네모 버튼 · F</span></div>':''}
  <div><span>하트</span><span>맞으면 반 칸씩 줄어요. 0이 되면 돈·아이템·로봇이 모두 사라지고 1단계부터!</span></div>
  <div><span>보스</span><span>몹을 모두 없애면 보스가 나와요. 초록 코어를 모으면 보스에게 더 세게 들어가요</span></div></div>
  <div class="btns"><button class="b" data-a="${back||'title'}">${back==='resume'?'계속하기':back==='go'?'시작하기':'알겠어요'}</button></div>`);
@@ -1310,7 +1339,7 @@ function pauseGame(){paused=true;firing=false;endAim()}
 function showPause(){pauseGame();showOv(`<h2>잠깐 멈춤</h2><p class="big">${esc(save.player||'이름 없음')} · ${run.stage}단계 · ${PLACES[chap(run.stage)].name} · 난이도 ${dif().name}</p>
  <div class="btns"><button class="b" data-a="resume">계속하기</button><button class="b alt" data-a="helpIn">조작법</button><button class="b alt" data-a="dex">몹 도감</button><button class="b alt" data-a="title">처음 화면</button></div>`)}
 function showSettings(){pauseGame();showOv(`<h2>설정</h2>
- <div class="btns"><button class="b alt" data-a="sound">소리 ${save.sound?'끄기':'켜기'}</button><button class="b alt" data-a="quality">화질: ${{auto:'자동',high:'높음',low:'낮음'}[save.quality]}${save.quality==='auto'&&lowQ?' (지금 낮음)':''}</button><button class="b warn" data-a="restart">1단계부터 다시 하기</button><button class="b warn" data-a="resetAsk">모두 초기화</button></div>
+ <div class="btns"><button class="b alt" data-a="sound">소리 ${save.sound?'끄기':'켜기'}</button><button class="b alt" data-a="quality">화질: ${{auto:'자동',high:'높음',low:'낮음'}[save.quality]}${save.quality==='auto'&&lowQ?' (지금 낮음)':''}</button>${showFullBtn()?`<button class="b alt" data-a="full">${fsEl()?'전체화면 끄기':'전체화면'}</button>`:''}${canInstall()?'<button class="b alt" data-a="install">앱으로 설치</button>':''}<button class="b warn" data-a="restart">1단계부터 다시 하기</button><button class="b warn" data-a="resetAsk">모두 초기화</button></div>
  <div class="btns"><button class="b" data-a="resume">돌아가기</button></div>`)}
 function showBag(){pauseGame();
  const cells=Array.from({length:PARTS},(_,i)=>`<span class="chip" style="${save.parts.includes(i+1)?'border-color:var(--gold);color:var(--gold)':'opacity:.45'}">${i+1}</span>`).join('');
@@ -1345,6 +1374,16 @@ function showShop(){
 }
 function openShop(back){ovBack=back;if(playing())pauseGame();showShop()}
 const ACT={
+ full(){toggleFull()},
+ install(){if(installEvt){const e=installEvt;installEvt=null;e.prompt();e.userChoice.then(()=>{if(phase==='title')showTitle()}).catch(()=>{});return}
+  const back=phase==='title'?'title':'settingsBack';
+  showOv(`<h2>앱으로 설치하기</h2><div class="list">
+  <div><span>1</span><span>사파리 아래쪽의 공유 버튼(네모에 위 화살표)을 눌러요</span></div>
+  <div><span>2</span><span>'홈 화면에 추가'를 눌러요</span></div>
+  <div><span>3</span><span>오른쪽 위 '추가'를 누르면 홈 화면에 게임 아이콘이 생겨요</span></div></div>
+  <p class="tiny">아이콘으로 열면 주소창 없이 꽉 찬 화면으로 할 수 있어요.</p>
+  <div class="btns"><button class="b" data-a="${back}">돌아가기</button></div>`)},
+ settingsBack(){showSettings()},
  start(){SFX.click();showName()},
  records(){SFX.click();if(!lastRecId)recTab=DIFF[save.diff]?save.diff:'normal';showRecords(playing()?showPause:(phase==='over'?showOver:phase==='ending'?showTitle:showTitle))},
  recTab(v){SFX.click();recTab=v;showRecords()},
@@ -1381,7 +1420,7 @@ const ACT={
 };
 ov.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;audio();const f=ACT[b.dataset.a];if(f)f(b.dataset.v)});
 function fnAction(k){SFX.click();
- if(k==='pause')showPause();else if(k==='settings')showSettings();else if(k==='bag')showBag();else if(k==='shop')openShop(()=>{hideOv();paused=false});else if(k==='map')showMap()}
+ if(k==='pause')showPause();else if(k==='settings')showSettings();else if(k==='bag')showBag();else if(k==='shop')openShop(()=>{hideOv();paused=false});else if(k==='map')showMap();else if(k==='full')toggleFull()}
 
 /* ---------- 입력 ---------- */
 const toV=e=>({x:e.clientX/S,y:e.clientY/S});
@@ -1390,7 +1429,7 @@ function setJoy(p){const j=joyPos();let dx=(p.x-j.x)/50,dy=(p.y-j.y)/50;const m=
 cv.addEventListener('pointerdown',e=>{
  audio();e.preventDefault();if(!playing()||paused)return;
  const p=toV(e);
- for(let i=0;i<FB.length;i++){const b=fbPos(i);if(Math.hypot(p.x-b.x,p.y-b.y)<b.r+8){fnAction(FB[i]);return}}
+ {const fl=FBL();for(let i=0;i<fl.length;i++){const b=fbPos(i);if(Math.hypot(p.x-b.x,p.y-b.y)<b.r+8){fnAction(fl[i]);return}}}
  if(MINI.w&&p.x>=MINI.x&&p.x<=MINI.x+MINI.w&&p.y>=MINI.y&&p.y<=MINI.y+MINI.h){fnAction('map');return}
  const sk=mySkills();for(let i=0;i<sk.length;i++){const b=skillPos(i,sk.length);if(Math.hypot(p.x-b.x,p.y-b.y)<b.r+6){trySkill(sk[i]);return}}
  const f=firePos();if(Math.hypot(p.x-f.x,p.y-f.y)<f.r+22){ptrRole.set(e.pointerId,'fire');firing=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
@@ -1411,6 +1450,8 @@ window.addEventListener('keydown',e=>{
  keys[e.code]=true;audio();
  if(e.code==='Space'&&playing()&&!paused)keyFire=true;
  if(e.code==='Escape'){if(aiming){endAim();return}if(playing()){if(paused)ACT.resume();else showPause()}}
+ if(e.code==='KeyF'&&!e.repeat&&FS_OK&&e.target===document.body)toggleFull();
+ if(e.code==='KeyM'&&!e.repeat&&playing()&&!paused)showMap();
  const dn=['Digit1','Digit2','Digit3','Digit4'].indexOf(e.code);if(dn>=0&&!e.repeat)trySkill(mySkills()[dn]);
 });
 window.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='Space')keyFire=false});

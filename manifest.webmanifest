@@ -1,0 +1,20 @@
+{
+  "name": "미사일 크래프트",
+  "short_name": "미사일크래프트",
+  "description": "로봇을 조종해 몹을 물리치고 31단계 최종 보스를 잡는 웹 게임. 만든이 뚜민",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#070b1a",
+  "theme_color": "#0b1020",
+  "lang": "ko",
+  "categories": ["games"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

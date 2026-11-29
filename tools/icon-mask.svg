@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -64 640 640">
+<defs>
+<radialGradient id="bg" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#1b3c6e"/><stop offset=".55" stop-color="#0b1430"/><stop offset="1" stop-color="#060914"/></radialGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f7ff"/><stop offset="1" stop-color="#9fb2d6"/></linearGradient>
+<linearGradient id="fl" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#ffb23d"/><stop offset="1" stop-color="#ff4d2e" stop-opacity="0"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="-64" y="-64" width="640" height="640" fill="url(#bg)"/>
+<g fill="none" stroke="#4ee6ff" stroke-opacity=".18" stroke-width="2">
+<circle cx="256" cy="256" r="170"/><circle cx="256" cy="256" r="120"/>
+<path d="M256 70V130M256 382V442M70 256H130M382 256H442"/>
+</g>
+<circle cx="256" cy="256" r="170" fill="none" stroke="#4ee6ff" stroke-width="6" stroke-dasharray="60 30" opacity=".75"/>
+<g transform="rotate(-45 256 256)">
+<path d="M150 256 C120 236 70 246 40 256 C70 266 120 276 150 256Z" fill="url(#fl)" filter="url(#glow)"/>
+<path d="M156 256 C130 240 96 246 70 256 C96 266 130 272 156 256Z" fill="url(#fl)"/>
+<rect x="150" y="226" width="190" height="60" rx="14" fill="url(#body)"/>
+<path d="M340 226 C380 230 412 244 430 256 C412 268 380 282 340 286Z" fill="#4ee6ff"/>
+<path d="M170 226 L140 186 L200 226Z M170 286 L140 326 L200 286Z" fill="#9b7bff"/>
+<rect x="230" y="226" width="14" height="60" fill="#4ee6ff" opacity=".85"/>
+<rect x="262" y="226" width="6" height="60" fill="#4ee6ff" opacity=".5"/>
+</g>
+<g fill="#ffd04a"><path d="M128 104 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8z"/><circle cx="398" cy="392" r="7" opacity=".8"/></g>
+</svg>
