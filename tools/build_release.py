@@ -25,7 +25,7 @@ def rep(a, b):
         sys.exit(f'찾을 수 없어요 ({s.count(a)}번): {a[:60]}')
     s = s.replace(a, b)
 
-rep('<button class="b alt" data-a="test">테스트용</button>', '')
+rep('<button class="dev" data-a="test">테스트용</button>', '')
 lines = s.split('\n')
 if sum(l.startswith('window.__mc=') for l in lines) != 1:
     sys.exit('window.__mc 줄을 찾을 수 없어요')
@@ -39,7 +39,8 @@ rep('<meta name="theme-color" content="#0b1020">\n', '''<meta name="description"
 <meta property="og:type" content="website">
 <meta property="og:title" content="미사일 크래프트">
 <meta property="og:description" content="로봇을 조종해 몹을 물리치고 31단계 최종 보스를 잡는 웹 게임 · 만든이 뚜민">
-<meta property="og:image" content="thumbnail.png">
+<meta property="og:url" content="https://missilecraft.ahza.app/">
+<meta property="og:image" content="https://missilecraft.ahza.app/thumbnail.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

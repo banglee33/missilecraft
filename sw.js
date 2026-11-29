@@ -1,5 +1,5 @@
 /* 미사일 크래프트 오프라인 저장소 · 버전이 바뀌면 새로 받아요 */
-const VER='261129.06';
+const VER='261129.07';
 const APP='mc-app-'+VER,FONT='mc-fonts';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(APP).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});

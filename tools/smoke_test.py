@@ -23,5 +23,5 @@ with sync_playwright() as p:
     print('엔딩', pg.evaluate("()=>__mc.phase"))
     r = b.new_page(); r.on('pageerror', lambda e: errs.append('정식: ' + str(e)))
     r.goto((ROOT / 'index.html').as_uri()); r.wait_for_timeout(500)
-    print('정식 버전', r.evaluate("()=>({test:typeof window.__mc, title:document.querySelector('#ov h1')?.textContent, ver:[...document.querySelectorAll('#ov .tiny')].pop()?.textContent})"))
+    print('정식 버전', r.evaluate("()=>({test:typeof window.__mc, title:document.querySelector('#ov h1')?.textContent.replace(/\\s+/g,''), ver:document.querySelector('#ov .cr, #ov .tt-foot')?.textContent.trim(), intro:!!document.querySelector('#ov .intro')})"))
     print('오류', errs or '없음'); b.close()
