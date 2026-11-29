@@ -1,6 +1,6 @@
 ---
 title: 미사일 크래프트
-version: "261129.05"
+version: "261129.06"
 author: 뚜민
 updated: 2026-11-29
 description: 로봇을 조종해 몹을 물리치고 31단계 최종 보스를 잡는 웹 게임
@@ -9,7 +9,7 @@ icon: icon-512.png
 play: index.html
 genre: 액션 슈팅
 platforms: [모바일, PC]
-orientation: 가로
+orientation: 가로·세로
 language: ko
 tags: [로봇, 슈팅, 보스전, 스테이지, 업그레이드, PWA]
 ---
