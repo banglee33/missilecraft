@@ -3,10 +3,20 @@ title: 미사일 크래프트
 version: "261129.06"
 author: 뚜민
 updated: 2026-11-29
+created: 2026-11-29            # 추가: 처음 만들기 시작한 날
 description: 로봇을 조종해 몹을 물리치고 31단계 최종 보스를 잡는 웹 게임
+type: 게임                      # 추가: 게임 / 서비스
+status: 완성                    # 추가: 만드는 중 / 완성
+url: https://missilecraft.ahza.app   # 추가: 실제 플레이 주소 (전체 주소)
+repo: https://github.com/banglee33/missilecraft   # 추가
 thumbnail: thumbnail.png
 icon: icon-512.png
 play: index.html
+plan: plan.html                 # 추가: 기획서 위치
+sketches:                       # 추가: 기획 그림 (docs/ 사진)
+  - docs/20261129_111601.jpg
+  - docs/20261129_111606.jpg
+  - docs/20261129_111615.jpg
 genre: 액션 슈팅
 platforms: [모바일, PC]
 orientation: 가로·세로
