@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미사일 크래프트 기획서</title>
+<meta name="author" content="뚜민">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 게임 기획서, 차분하고 읽기 쉬운 문서
+   IDEA: 게임 회사의 기획 문서, 표지는 게임 화면처럼 어두운 네온
+   PICTURE: 게임 화면 배치도와 게임 흐름도
+   COLOUR and TYPE: 흰 종이와 남색 글자, 하늘색 강조 / Noto Sans KR, 제목 Black Han Sans
+   LAYOUT: 표지 띠, 목차, 번호 붙은 장 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0b0f1a);--paper:light-dark(#ffffff,#121828);--ink:light-dark(#1a2233,#e6eefc);--dim:light-dark(#5b6782,#9aa8c4);--line:light-dark(#dfe4ee,#26304a);--accent:#0a9fc4;--gold:light-dark(#b07800,#ffd04a);--dec:light-dark(#0a7f5a,#5fe0a8);--pro:light-dark(#7a4fd0,#b9a0ff);--th:light-dark(#eef2f8,#182036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+.hero{background:radial-gradient(ellipse at 20% 0%,#16325a 0%,#0b1020 55%,#070a14 100%);color:#eef6ff;padding:clamp(36px,6vw,72px) max(5vw,16px) clamp(28px,4vw,44px);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,transparent,#4ee6ff,transparent)}
+.hero .k{font-size:14px;color:#9fe8ff;font-weight:700}
+.hero h1{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:clamp(38px,7vw,60px);line-height:1.05;margin:8px 0 14px;text-shadow:0 0 24px rgba(78,230,255,.4);text-wrap:balance}
+.hero p{margin:0;max-width:62ch;color:#c6d6ee}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid rgba(160,200,255,.3);border-radius:6px;padding:4px 10px;font-size:14px;background:rgba(255,255,255,.05);white-space:nowrap}
+.meta b{color:#ffd04a;font-weight:700}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+nav.toc{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(4vw,16px));padding:10px max(4vw,16px)}
+nav.toc .scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.toc a{flex:none;font-size:14px;font-weight:500;color:var(--dim);text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--paper);color:var(--ink);outline:none}
+section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);margin-top:20px}
+h2{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:clamp(26px,3.6vw,32px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2 .n{color:var(--accent);margin-right:6px}
+h3{font-size:18px;margin:24px 0 8px}
+p{margin:8px 0}
+.lead{font-size:17px;font-weight:500}
+ul,ol{padding-left:1.3em;margin:8px 0}li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+.d{color:var(--dec);background:color-mix(in srgb,var(--dec) 14%,transparent)}.p{color:var(--pro);background:color-mix(in srgb,var(--pro) 14%,transparent)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th{background:var(--th);font-size:13px;font-weight:700;color:var(--dim);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nw{white-space:nowrap}
+.fig{margin:14px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b1020}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--dim);margin:6px 0 0}
+.note{font-size:14px;color:var(--dim)}
+.done li::marker{color:var(--dec)}
+footer{text-align:center;color:var(--dim);font-size:14px;margin-top:28px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--dim);font-size:12px;font-weight:700}.stack td:empty{display:none}}
+@media print{nav.toc{display:none}body{background:#fff}section{break-inside:avoid-page;border-color:#ccc}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+ <div class="k">게임 기획서</div>
+ <h1>미사일 크래프트</h1>
+ <p>로봇을 움직이며 미사일로 몹을 물리치고, 31단계에 있는 최종 보스를 잡는 웹 게임이에요. 휴대폰과 컴퓨터 브라우저에서 모두 할 수 있어요.</p>
+ <div class="meta"><span>만든이 <b>뚜민</b></span><span>버전 <b>261129.02</b></span><span>작성일 <b>2026년 11월 29일</b></span></div>
+</header>
+<div class="wrap">
+<nav class="toc" aria-label="목차"><div class="scroll">
+ <a href="#intro">1. 게임 소개</a><a href="#screen">2. 화면</a><a href="#control">3. 조작</a><a href="#heart">4. 하트·난이도</a><a href="#mobs">5. 몹</a><a href="#boss">6. 보스</a><a href="#items">7. 아이템·돈</a><a href="#shop">8. 상점</a><a href="#flow">9. 게임 흐름</a><a href="#more">10. 추가 기능</a><a href="#order">11. 만든 순서</a>
+</div></nav>
+
+<section id="intro">
+ <h2><span class="n">1.</span>게임 소개</h2>
+ <ul>
+  <li><b>목표:</b> 1~30단계 보스를 잡아서 크래프트 부품 30개를 모으고, 31단계 최종 보스를 물리치기</li>
+  <li><b>디자인:</b> 푸른 자연 속의 미래 로봇. 풀밭과 흙길 배경에 사람 모양 로봇이 주인공이고, 버튼과 정보 화면은 하늘색 네온 느낌</li>
+  <li><b>만든이:</b> 뚜민</li>
+  <li><b>버전:</b> 261129.02 (정식 버전 기준, 날짜 6자리.그날 올린 순번)</li>
+ </ul>
+ <p>이 기획서에는 표시가 두 가지 있어요.</p>
+ <ul>
+  <li><span class="tag d">결정</span> 기획자가 직접 정한 내용</li>
+  <li><span class="tag p">제안</span> 비어 있던 부분을 Claude가 채운 내용. 마음에 안 들면 언제든 바꿔도 돼요.</li>
+ </ul>
+</section>
+
+<section id="screen">
+ <h2><span class="n">2.</span>게임 화면</h2>
+ <p>게임은 가로 화면이고, 버튼 위치는 기획자의 첫 번째 그림과 같아요. <span class="tag d">결정</span> 하트, 돈, 단계, 작은 지도를 보여주는 자리는 <span class="tag p">제안</span>이에요.</p>
+ <div class="fig"><svg viewBox="0 0 760 480" role="img" aria-label="게임 화면 배치도">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4ee6ff"/></marker></defs>
+  <rect x="24" y="24" width="712" height="432" rx="16" fill="#2f5a2c" stroke="#6b8aa8"/>
+  <path d="M24 330 C200 300 420 360 736 310" stroke="#8a7356" stroke-width="46" fill="none" opacity=".8"/>
+  <g fill="none" stroke="#4ee6ff" stroke-width="1.5" opacity=".9">
+   <circle cx="64" cy="66" r="16" fill="#0b1020"/><circle cx="64" cy="106" r="16" fill="#0b1020"/><circle cx="64" cy="146" r="16" fill="#0b1020"/><circle cx="64" cy="186" r="16" fill="#0b1020"/><circle cx="64" cy="226" r="16" fill="#0b1020"/>
+  </g>
+  <g font-family="Noto Sans KR,sans-serif" font-size="12" fill="#eef6ff">
+   <text x="88" y="70">1 일시정지</text><text x="88" y="110">2 가방</text><text x="88" y="150">3 상점</text><text x="88" y="190">4 지도</text><text x="88" y="230">5 설정</text>
+  </g>
+  <rect x="270" y="38" width="220" height="30" rx="8" fill="#0b1020" stroke="#ff8aa0"/>
+  <text x="380" y="58" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#ffd0d8">하트 12칸 · 맞으면 반 칸씩</text>
+  <rect x="260" y="80" width="240" height="10" rx="5" fill="#ff5d73" opacity=".7"/>
+  <text x="380" y="106" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#e6eefc">보스 생명 바 (보스가 나오면)</text>
+  <rect x="566" y="38" width="156" height="58" rx="8" fill="#0b1020" stroke="#4ee6ff" stroke-opacity=".6"/>
+  <text x="580" y="60" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#ffe58a">돈</text><text x="580" y="78" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#eef6ff">단계 · 남은 몹</text>
+  <rect x="566" y="102" width="156" height="96" rx="4" fill="#24452a" stroke="#4ee6ff" stroke-opacity=".6"/>
+  <g fill="#ff4a5a"><rect x="590" y="122" width="3" height="3"/><rect x="640" y="160" width="3" height="3"/><rect x="700" y="130" width="3" height="3"/><rect x="610" y="178" width="3" height="3"/></g>
+  <path d="M648 150 l6 3 l-6 3 z" fill="#4ee6ff"/>
+  <text x="644" y="214" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#e6eefc">작은 지도 (누르면 큰 지도)</text>
+  <g fill="#ff4a5a" opacity=".85"><circle cx="190" cy="250" r="8"/><circle cx="520" cy="230" r="8"/><circle cx="260" cy="390" r="8"/><circle cx="560" cy="380" r="8"/></g>
+  <text x="532" y="234" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#ffd0d8">몹 (맵 곳곳)</text>
+  <circle cx="600" cy="120" r="0"/>
+  <g transform="translate(380 270)">
+   <circle cx="-14" cy="-58" r="11" fill="#0b1020" stroke="#9fe8ff" stroke-width="2"/><circle cx="14" cy="-58" r="11" fill="#0b1020" stroke="#ffffff" stroke-width="2"/>
+   <text x="0" y="-78" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#e6eefc">상태 아이콘</text>
+   <rect x="-12" y="-36" width="24" height="44" rx="7" fill="#c3d0ee" stroke="#4ee6ff" stroke-width="2"/>
+   <rect x="-7" y="-30" width="14" height="5" rx="2" fill="#4ee6ff"/>
+   <path d="M12 -14 H40" stroke="#4ee6ff" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+   <rect x="-22" y="16" width="44" height="16" rx="8" fill="#0b1020" stroke="#4ee6ff"/>
+   <text x="0" y="28" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="10" fill="#eef6ff">이름표</text>
+   <text x="46" y="-20" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#e6eefc">보는 방향으로 미사일</text>
+  </g>
+  <circle cx="110" cy="384" r="48" fill="#0b1020" fill-opacity=".6" stroke="#4ee6ff" stroke-opacity=".6"/><circle cx="110" cy="384" r="18" fill="#4ee6ff" fill-opacity=".35" stroke="#4ee6ff"/>
+  <text x="110" y="446" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#eef6ff">조이스틱 (이동)</text>
+  <g fill="#0b1020" stroke="#b9a6ff" stroke-width="2"><circle cx="604" cy="318" r="15"/><circle cx="644" cy="318" r="15"/><circle cx="684" cy="318" r="15"/></g>
+  <text x="644" y="294" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#e6eefc">스킬 칸 (천사 로봇은 3개)</text>
+  <circle cx="660" cy="392" r="34" fill="#4ee6ff" fill-opacity=".2" stroke="#4ee6ff" stroke-width="2"/><circle cx="660" cy="392" r="18" fill="none" stroke="#4ee6ff"/>
+  <text x="660" y="446" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#eef6ff">발사 버튼</text>
+ </svg></div>
+ <p class="cap">빨간 점은 몹이에요. 스킬 칸은 발사 버튼 바로 위에 있고, 이름표는 로봇을 따라다녀요.</p>
+ <h3>기능 버튼 5개 (왼쪽 위)</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>번호</th><th>버튼</th><th>하는 일</th></tr></thead><tbody>
+  <tr><td>1</td><td>일시정지</td><td>게임을 멈춰요 <span class="tag p">제안</span></td></tr>
+  <tr><td>2</td><td>가방 (P 버튼)</td><td>가진 아이템을 봐요 <span class="tag d">결정</span>. 부품과 로봇도 여기서 봐요 <span class="tag p">제안</span></td></tr>
+  <tr><td>3</td><td>상점</td><td>로봇을 사고 미사일을 업그레이드해요 <span class="tag p">제안</span></td></tr>
+  <tr><td>4</td><td>지도</td><td>맵 전체와 남은 몹의 위치를 봐요 <span class="tag p">제안</span></td></tr>
+  <tr><td>5</td><td>설정</td><td>소리 켜기·끄기, 화질(자동·높음·낮음), 처음부터 다시 하기, 모두 초기화 <span class="tag p">제안</span></td></tr>
+ </tbody></table></div>
+ <p>처음 화면에는 게임 시작(이어하기), 조작법, 상점, 몹 도감, 기록, 초기화 버튼이 있어요. 몹 도감에서는 일반 몹 9칸과 보스 7칸의 움직이는 그림, 공격 방법, 잡는 팁을 볼 수 있어요.</p>
+</section>
+
+<section id="control">
+ <h2><span class="n">3.</span>조작 방법</h2>
+ <p>휴대폰은 화면 버튼으로, 컴퓨터는 키보드와 마우스로도 할 수 있어요.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>하고 싶은 것</th><th>휴대폰</th><th>컴퓨터 <span class="tag p">제안</span></th></tr></thead><tbody>
+  <tr><td>움직이기</td><td>조이스틱 끌기 <span class="tag d">결정</span></td><td>방향키 또는 W A S D</td></tr>
+  <tr><td>미사일 쏘기</td><td>미사일 버튼 <span class="tag d">결정</span></td><td>스페이스바</td></tr>
+  <tr><td>스킬 쓰기</td><td>스킬 버튼 <span class="tag d">결정</span></td><td>숫자 1, 2, 3, 4</td></tr>
+  <tr><td>번개·폭탄 놓을 곳 고르기</td><td>화면 누르기 <span class="tag d">결정</span></td><td>마우스 클릭</td></tr>
+  <tr><td>일시정지</td><td>일시정지 버튼</td><td>Esc</td></tr>
+ </tbody></table></div>
+ <ul>
+  <li>로봇은 마지막으로 움직인 방향을 바라봐요. 미사일은 그 방향으로 날아가요. <span class="tag d">결정</span></li>
+  <li>미사일은 0.3초에 1발 나가요. 버튼을 누르고 있으면 계속 발사돼요. <span class="tag p">제안</span></li>
+  <li><b>조준 모드:</b> 번개나 폭탄 스킬을 누르면 게임이 느려지고(슬로모션) 조준 표시가 나와요. 원하는 곳을 누르면 발동해요. 스킬 버튼을 한 번 더 누르면 취소돼요. <span class="tag p">제안</span></li>
+  <li><b>폭탄 넓이 정하기:</b> 화면을 누른 채 손가락을 끌면 동그라미가 커져요. 손을 떼면 그 안에 폭탄이 깔려요. 동그라미에는 최대 크기가 있어요. <span class="tag p">제안</span></li>
+ </ul>
+</section>
+
+<section id="heart">
+ <h2><span class="n">4.</span>하트 (생명)와 난이도</h2>
+ <p class="lead">처음 하트는 12칸이고, 한 번 맞을 때마다 반 칸씩 줄어요. 그래서 24번 맞으면 게임 오버예요. <span class="tag d">결정</span></p>
+ <ul>
+  <li><b>맞는 경우:</b> 몹의 총알에 맞거나 몹과 부딪히면 반 칸이 줄어요. <span class="tag d">결정</span> 보스 공격도 똑같이 반 칸이에요. <span class="tag p">제안</span></li>
+  <li><b>잠깐 무적:</b> 맞은 뒤 1초 동안 로봇이 깜빡이고 안 맞아요. 부딪힌 몹은 뒤로 튕겨나요. <span class="tag p">제안</span></li>
+  <li><b>보스를 잡으면:</b> 하트가 모두 채워지고 최대 하트가 반 칸 늘어요. 1단계 보스를 잡으면 12.5칸이 돼요. <span class="tag d">결정</span></li>
+  <li><b>최종 보스 전:</b> 30단계 보스까지 다 잡으면 최대 하트가 27칸이 돼요. (12 + 0.5 × 30 = 27)</li>
+  <li><b>하트가 0이 되면:</b> 몇 단계에서 죽어도 무조건 1단계부터 다시 시작하고, 돈·아이템·로봇·업그레이드도 모두 사라져요. <span class="tag d">결정</span> 최대 하트도 처음으로 돌아가요. <span class="tag p">제안</span></li>
+  <li><b>하트 조각:</b> 일반 몹이 20마리 중 1마리꼴로 하트 반 칸을 떨어뜨려요. <span class="tag p">제안</span></li>
+  <li><b>표시:</b> 하트가 13칸을 넘으면 두 줄로 보여줘요. <span class="tag p">제안</span> 느림(얼음), 묶임(거미줄), 땅속 같은 상태는 로봇 머리 위에 아이콘과 남은 시간 고리로 보이고, 로봇 발 아래에는 플레이어 이름표가 보여요. <span class="tag d">결정</span></li>
+ </ul>
+ <h3>난이도</h3>
+ <p>게임을 시작할 때 난이도를 골라요. 어떤 난이도든 하트가 0이 되면 모든 것이 처음으로 돌아가요.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>난이도</th><th>시작 하트</th><th>몹 수</th><th>몹 총알</th><th>보스 생명</th><th>돈</th></tr></thead><tbody>
+  <tr><td>쉬움</td><td>16칸</td><td>30% 적게</td><td>느리고 덜 자주</td><td>20% 적게</td><td>그대로</td></tr>
+  <tr><td>보통</td><td>12칸</td><td>기획서 그대로</td><td>기획서 그대로</td><td>기획서 그대로</td><td>그대로</td></tr>
+  <tr><td>어려움</td><td>12칸</td><td>15% 많게</td><td>25% 빠르고 더 자주</td><td>20% 많게</td><td>25% 더</td></tr>
+ </tbody></table></div>
+</section>
+
+<section id="mobs">
+ <h2><span class="n">5.</span>몹 (적)</h2>
+ <p class="lead">몹은 맵 전체에 흩어져 있고, 총알을 쏘거나 부딪혀서 공격해요. <span class="tag d">결정</span></p>
+ <p>맵은 화면보다 넓어서(화면 약 3 × 3개 크기) 로봇이 움직이면 화면이 따라가요. 몹은 로봇이 가까이 오면 공격을 시작해요. <span class="tag p">제안</span></p>
+ <p>맵 곳곳에 나무와 바위가 40개쯤 있어요. 로봇과 몹, 보스는 지나갈 수 없고, 미사일과 총알도 막혀요. 나무 잎 아래로 들어가면 잎이 반투명해져서 로봇이 보여요. 번개·폭탄·땅굴 폭발은 장애물을 넘어서 들어가고, 땅굴 로봇은 땅속에서 장애물 밑을 지나갈 수 있어요. <span class="tag d">결정</span> <span class="tag p">제안</span></p>
+ <h3>몹 종류 <span class="tag p">제안</span></h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>로봇 몹</th><th>자연 몹</th><th class="num">처음 나오는 단계</th><th>하는 일</th></tr></thead><tbody>
+  <tr><td class="nw">꼬마봇</td><td class="nw">포자 버섯</td><td class="num">1</td><td>천천히 다가와서 부딪혀요</td></tr>
+  <tr><td class="nw">총알봇</td><td class="nw">가시 선인장</td><td class="num">1</td><td>제자리에서 로봇을 향해 총알(가시)을 쏴요</td></tr>
+  <tr><td class="nw">돌진봇</td><td class="nw">멧돼지</td><td class="num">6</td><td>멈췄다가 빠르게 달려들어요</td></tr>
+  <tr><td class="nw">방패봇</td><td class="nw">장수풍뎅이</td><td class="num">11</td><td>앞에 방패(뿔)가 있어서 옆이나 뒤를 맞혀야 해요</td></tr>
+  <tr><td class="nw">분열봇</td><td class="nw">말벌집</td><td class="num">16</td><td>터지면 꼬마봇(말벌) 2마리가 나와요</td></tr>
+  <tr><td class="nw">저격봇</td><td class="nw">전갈</td><td class="num">21</td><td>멀리서 빠른 총알(독침)을 쏴요. 쏘기 전에 빨간 선이 보여요</td></tr>
+  <tr><td class="nw">순간이동봇</td><td class="nw">반딧불이</td><td class="num">26</td><td>사라졌다가 다른 곳에 나타나요</td></tr>
+ </tbody></table></div>
+ <p>모든 단계에서 몹의 절반쯤(45%)은 자연 몹으로 나와요. 자연 몹은 짝이 되는 로봇 몹과 하는 일이 같고 모양만 달라요. 바닥에는 장소마다 색이 다른 풀, 돌, 꽃, 덤불이 있어요. 장소와 보스는 그대로예요. <span class="tag d">결정</span></p>
+ <h3>단계별 몹 수 <span class="tag p">제안</span></h3>
+ <p>일반 몹 수는 단계마다 1.5마리씩 늘어요. (몹 수 = 10 + 단계 × 1.5, 보통 난이도 기준, 반올림)</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>단계</th><th>장소</th><th class="num">일반 몹 수</th><th class="num">몹 1마리를 잡는 데 필요한 기본 미사일</th></tr></thead><tbody>
+  <tr><td>1~5</td><td>고철 공장</td><td class="num">12~18마리</td><td class="num">1발 <span class="tag d">결정</span></td></tr>
+  <tr><td>6~10</td><td>네온 도시</td><td class="num">19~25마리</td><td class="num">2발</td></tr>
+  <tr><td>11~15</td><td>얼음 기지</td><td class="num">27~33마리</td><td class="num">2발</td></tr>
+  <tr><td>16~20</td><td>용암 공장</td><td class="num">34~40마리</td><td class="num">3발</td></tr>
+  <tr><td>21~25</td><td>우주 정거장</td><td class="num">42~48마리</td><td class="num">3발</td></tr>
+  <tr><td>26~30</td><td>어둠의 요새</td><td class="num">49~55마리</td><td class="num">4발</td></tr>
+ </tbody></table></div>
+ <ul>
+  <li>상점에서 미사일 파워를 올리면 더 적게 맞혀도 돼요.</li>
+  <li>화면 오른쪽 위에 남은 몹 수가 보여요. 5마리 이하가 남으면 가장 가까운 몹 쪽으로 화살표가 나와요. 오른쪽 위 작은 지도에는 몹(빨간 점), 보스, 에너지 코어, 내 로봇 방향이 항상 보이고, 누르면 큰 지도가 열려요.</li>
+ </ul>
+</section>
+
+<section id="boss">
+ <h2><span class="n">6.</span>보스와 31단계</h2>
+ <p class="lead">일반 몹을 모두 없애면 보스가 나오고, 보스는 생명 바가 따로 보여요. <span class="tag d">결정</span></p>
+ <p>5단계마다 장소와 보스가 바뀌고, 같은 장소 안에서는 단계가 올라갈수록 보스가 기술을 더 많이 써요. <span class="tag p">제안</span></p>
+ <h3>보스 목록 <span class="tag p">제안</span></h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>단계</th><th>장소</th><th>보스</th><th>기술</th></tr></thead><tbody>
+  <tr><td class="nw">1~5</td><td class="nw">고철 공장</td><td class="nw">드릴 킹</td><td>드릴 돌진, 3방향 총알, 고철 던지기</td></tr>
+  <tr><td class="nw">6~10</td><td class="nw">네온 도시</td><td class="nw">레이저 아이</td><td>빙글빙글 레이저, 8방향 총알, 눈부신 섬광(화면이 1초 하얗게)</td></tr>
+  <tr><td class="nw">11~15</td><td class="nw">얼음 기지</td><td class="nw">프로스트 탱크</td><td>얼음 총알(맞으면 2초 느려짐), 얼음벽 세우기, 눈보라</td></tr>
+  <tr><td class="nw">16~20</td><td class="nw">용암 공장</td><td class="nw">마그마 골렘</td><td>바닥에 용암 웅덩이, 꼬마봇 부르기, 땅 내려치기</td></tr>
+  <tr><td class="nw">21~25</td><td class="nw">우주 정거장</td><td class="nw">워프 스파이더</td><td>순간이동, 거미줄(1초 못 움직임), 동그라미 총알</td></tr>
+  <tr><td class="nw">26~30</td><td class="nw">어둠의 요새</td><td class="nw">섀도우 미러</td><td>내 로봇 따라 하기, 분신 2개, 내 미사일 되받아치기</td></tr>
+  <tr><td class="nw">31</td><td class="nw">코어 행성</td><td class="nw">메가 코어 (최종 보스)</td><td>앞의 보스 6마리 기술을 섞어 써요</td></tr>
+ </tbody></table></div>
+ <h3>보스 규칙 <span class="tag p">제안</span></h3>
+ <ul>
+  <li><b>기술 개수:</b> 장소의 1·2번째 단계는 기술 1개, 3·4번째 단계는 2개, 5번째 단계는 3개를 써요.</li>
+  <li><b>화난 모드:</b> 보스 생명이 절반 아래로 떨어지면 빨갛게 변하고 빨라져요.</li>
+  <li><b>보스 생명:</b> 기본 미사일로 15 + 단계 × 5발이에요. 1단계는 20발, 10단계는 65발, 30단계는 165발이에요.</li>
+  <li><b>등장 경고:</b> 보스가 나오기 전에 화면이 빨갛게 번쩍이고 "보스 등장!"이 2초 동안 떠요.</li>
+  <li><b>보스를 잡으면:</b> 크래프트 부품 1개, 돈, 하트 회복을 받고 다음 단계로 가요.</li>
+ </ul>
+ <h3>최종 보스와 크래프트 부품</h3>
+ <ul>
+  <li>1~30단계 보스가 부품을 하나씩 주고, 최종 보스를 잡을 때 필요해요. 손글씨 기획서의 '1단계 아이템'이 이것이에요. <span class="tag d">결정</span> 게임 이름에 맞춰 '크래프트 부품'이라고 불러요. <span class="tag p">제안</span></li>
+  <li>최종 보스는 코어 방어막 3겹을 두르고 있어서 미사일과 스킬이 안 들어가요. <span class="tag p">제안</span></li>
+  <li>부품 30개가 모이면 크래프트 미사일 3발이 만들어져요. 스킬 칸에 버튼으로 나오고, 보스를 따라가서 꼭 맞아요. 1발에 방어막 1겹이 깨져요. <span class="tag p">제안</span></li>
+  <li>방어막이 다 깨지면 보통 미사일과 스킬로 300발만큼 공격해서 물리쳐요. <span class="tag p">제안</span></li>
+  <li>이미 가진 부품을 또 얻으면 대신 돈 100원을 받아요. <span class="tag p">제안</span></li>
+ </ul>
+</section>
+
+<section id="items">
+ <h2><span class="n">7.</span>아이템과 돈</h2>
+ <p class="lead">하트가 0이 되면 돈과 얻은 아이템이 모두 사라지고 처음부터 다시 모아요. <span class="tag d">결정</span> 최고 기록과 잡은 몹 수만 남아요. <span class="tag p">제안</span></p>
+ <div class="scroll"><table class="stack"><thead><tr><th>아이템</th><th>어디서 얻나요</th><th>하는 일</th><th>게임 오버 뒤에도 남나요</th></tr></thead><tbody>
+  <tr><td>돈</td><td>일반 몹 10원, 보스 '단계 × 50원' <span class="tag p">제안</span></td><td>상점에서 써요</td><td>사라져요</td></tr>
+  <tr><td>에너지 코어</td><td>일반 몹 3마리 중 1마리꼴</td><td>그 단계 보스에게 미사일이 더 세게 들어가요 (1개당 +5%, 최대 +100%)</td><td>보스를 잡으면 다 쓰고 없어져요</td></tr>
+  <tr><td>하트 조각</td><td>일반 몹 20마리 중 1마리꼴</td><td>하트 반 칸 회복</td><td>주우면 바로 써요</td></tr>
+  <tr><td>크래프트 부품 1~30번</td><td>1~30단계 보스</td><td>최종 보스 방어막을 깨는 미사일을 만들어요</td><td>사라져요</td></tr>
+ </tbody></table></div>
+ <ul>
+  <li>'보스를 잡기 위한 아이템'은 일반 몹이 떨어뜨려요. <span class="tag d">결정</span> 이것을 에너지 코어로 정했어요. <span class="tag p">제안</span></li>
+  <li>아이템에 가까이 가면 자석처럼 로봇에게 끌려와요. <span class="tag p">제안</span></li>
+  <li>가방 버튼을 누르면 가진 아이템을 볼 수 있어요. <span class="tag d">결정</span> 부품은 30칸 판에 모인 것만 불이 켜져요. <span class="tag p">제안</span></li>
+  <li>돈 예시: 1~5단계를 한 번에 깨면 약 1,500원, 1~10단계를 깨면 약 4,600원, 30단계까지 깨면 약 33,200원을 모아요 (보통 난이도).</li>
+ </ul>
+</section>
+
+<section id="shop">
+ <h2><span class="n">8.</span>상점</h2>
+ <p class="lead">상점에서는 모은 돈으로 로봇을 사고 미사일을 업그레이드해요.</p>
+ <p>산 로봇과 업그레이드는 하트가 0이 되면 모두 사라져요. <span class="tag d">결정</span> 상점 버튼으로 언제든 열 수 있고, 열려 있는 동안 게임은 멈춰요. <span class="tag p">제안</span></p>
+ <h3>로봇 (캐릭터)</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>로봇</th><th class="num">가격</th><th>스킬 <span class="tag d">결정</span></th><th>쓰는 방법 <span class="tag p">제안</span></th><th class="num">다시 쓰기까지</th></tr></thead><tbody>
+  <tr><td class="nw">기본 로봇</td><td class="num">0원</td><td>없음</td><td>처음부터 가져요</td><td class="num">—</td></tr>
+  <tr><td class="nw">땅굴 로봇</td><td class="num">300원</td><td>땅속으로 들어갔다가 나오면서 큰 폭발</td><td>스킬을 누르면 2초 동안 땅속에서 움직여요(무적). 나오면서 주변이 폭발해요</td><td class="num">10초</td></tr>
+  <tr><td class="nw">폭탄 로봇</td><td class="num">3,400원</td><td>원하는 넓이만큼 폭탄 설치, 3초 안에 터짐</td><td>화면을 누른 채 끌어서 동그라미 크기를 정해요</td><td class="num">12초</td></tr>
+  <tr><td class="nw">번개 로봇</td><td class="num">4,000원</td><td>원하는 곳에 번개와 용암 만들기</td><td>화면을 누른 곳에 번개가 떨어지고, 그 자리에 용암이 3초 남아요</td><td class="num">8초</td></tr>
+  <tr><td class="nw">천사 로봇</td><td class="num">6,000원</td><td>나머지 로봇의 스킬을 모두 씀</td><td>스킬 버튼 3개 중에서 골라 써요</td><td class="num">스킬마다 따로</td></tr>
+ </tbody></table></div>
+ <ul>
+  <li><b>출전 로봇:</b> 싸울 로봇은 한 대를 골라요. 상점이나 가방에서 바꿀 수 있어요. <span class="tag p">제안</span></li>
+  <li><b>스킬 칸:</b> 고른 로봇의 스킬이 미사일 버튼 위에 동그란 버튼으로 나와요. <span class="tag d">결정</span> 천사 로봇은 버튼이 3개 나와요. 다시 쓸 수 있을 때까지 버튼에 시계처럼 남은 시간이 보여요. <span class="tag p">제안</span></li>
+  <li><b>천사 로봇:</b> 다른 로봇을 사지 않아도 스킬 3개를 모두 쓸 수 있어요. 가장 비싼 로봇이니까요. <span class="tag p">제안</span></li>
+  <li><b>안전:</b> 내 폭탄, 번개, 용암에는 내 로봇이 다치지 않아요. <span class="tag p">제안</span></li>
+ </ul>
+ <h3>미사일 업그레이드 <span class="tag p">제안</span></h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>업그레이드</th><th>효과</th><th class="num">레벨</th><th class="num">가격</th></tr></thead><tbody>
+  <tr><td class="nw">미사일 파워</td><td>미사일 1발의 힘 +1</td><td class="num">1~5</td><td class="num">레벨 × 500원</td></tr>
+  <tr><td class="nw">연사 속도</td><td>미사일이 더 자주 나가요 (0.3초 → 최대 0.15초)</td><td class="num">1~3</td><td class="num">레벨 × 400원</td></tr>
+  <tr><td class="nw">멀티 미사일</td><td>한 번에 나가는 미사일이 1발씩 늘어나요 (2발 → 3발 → 4발 → 최대 5발)</td><td class="num">1~4</td><td class="num">300 / 1,200 / 3,000 / 6,000원</td></tr>
+ </tbody></table></div>
+</section>
+
+<section id="flow">
+ <h2><span class="n">9.</span>게임 흐름</h2>
+ <p class="lead">보스를 잡을 때마다 다음 단계로 가고, 하트가 0이 되면 1단계부터 다시 해요. <span class="tag d">결정</span></p>
+ <div class="fig"><svg viewBox="0 0 760 452" role="img" aria-label="게임 흐름도">
+  <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a9ab8"/></marker><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5d73"/></marker></defs>
+  <g font-family="Noto Sans KR,sans-serif">
+  <text x="24" y="32" font-size="15" font-weight="700" fill="#eef6ff">보스를 잡으면 다음 단계, 하트가 0이면 1단계부터</text>
+  <rect x="274" y="62" width="462" height="120" rx="12" fill="none" stroke="#3a4a6a" stroke-dasharray="4 4"/><text x="290" y="84" font-size="11.5" fill="#9aa8c4">한 단계</text>
+  <g fill="none" stroke="#8a9ab8" stroke-width="1.25"><path d="M200 130H290" marker-end="url(#fa)"/><path d="M470 130H540" marker-end="url(#fa)"/><path d="M630 166V230" marker-end="url(#fa)"/><path d="M558 270H510" marker-end="url(#fa)"/><path d="M420 242V158" marker-end="url(#fa)"/><path d="M630 310V372" marker-end="url(#fa)"/><path d="M110 372V158" marker-end="url(#fa)"/></g>
+  <path d="M300 182V400H200" fill="none" stroke="#ff5d73" stroke-width="1.25" marker-end="url(#fb)"/><text x="310" y="340" font-size="11.5" fill="#9aa8c4">하트가 0이 되면</text>
+  <g stroke="#8a9ab8" stroke-width="1.25" fill="none"><rect x="20" y="102" width="180" height="56" rx="8"/><rect x="290" y="102" width="180" height="56" rx="8"/><rect x="540" y="94" width="180" height="72" rx="8"/><rect x="330" y="242" width="180" height="56" rx="8"/></g>
+  <polygon points="558,270 630,230 702,270 630,310" fill="none" stroke="#8a9ab8" stroke-width="1.25"/>
+  <rect x="20" y="372" width="180" height="56" rx="8" fill="#ff5d73" fill-opacity=".12" stroke="#ff5d73" stroke-width="2"/>
+  <rect x="540" y="372" width="180" height="56" rx="8" fill="#4ee6ff" fill-opacity=".12" stroke="#4ee6ff" stroke-width="2"/>
+  <g text-anchor="middle" fill="#eef6ff" font-size="13" font-weight="700"><text x="110" y="126">시작 화면</text><text x="380" y="126">일반 몹 모두 없애기</text><text x="630" y="118">보스 처치</text><text x="630" y="274">31단계 보스?</text><text x="420" y="266">다음 단계</text><text x="110" y="396">게임 오버</text><text x="630" y="396">엔딩</text></g>
+  <g text-anchor="middle" fill="#9aa8c4" font-size="11.5"><text x="110" y="142">이름 · 난이도 · 상점</text><text x="380" y="142">다 없애면 보스 등장</text><text x="630" y="134">부품 · 돈 · 하트 회복</text><text x="630" y="150">최대 하트 +반 칸</text><text x="420" y="282">몹이 1.5마리 늘어요</text><text x="110" y="412">돈·아이템·로봇 모두 사라져요</text><text x="630" y="412">기록판에 "엔딩"으로 남아요</text></g>
+  <text x="534" y="262" text-anchor="middle" font-size="11.5" fill="#9aa8c4">아니요</text><text x="642" y="345" font-size="11.5" fill="#9aa8c4">예</text><text x="122" y="270" font-size="11.5" fill="#9aa8c4">1단계부터 다시</text>
+  </g>
+ </svg></div>
+ <p class="cap">게임 오버가 되면 돈, 아이템, 산 로봇, 업그레이드가 모두 사라지고 기본 로봇으로 다시 시작해요. <span class="tag d">결정</span></p>
+ <h3>이름, 기록, 저장 <span class="tag p">제안</span></h3>
+ <ul>
+  <li>게임을 시작할 때 이름이나 별명(10글자까지)을 써요. 게임 오버나 엔딩 때 기록판에 이름, 단계, 걸린 시간, 잡은 몹, 날짜가 남고, 난이도마다 10등까지 보여줘요. 기록판은 죽어도 남고 '모두 초기화'를 해야 지워져요.</li>
+  <li>게임은 브라우저에 자동으로 저장돼요. 돈, 산 로봇, 업그레이드, 크래프트 부품, 최고 기록이 저장돼요.</li>
+  <li>게임 중에 창을 닫으면, 다시 열었을 때 그 단계 처음부터 이어서 해요.</li>
+  <li>최종 보스를 물리치면 축하 화면과 기록(걸린 시간, 잡은 몹 수)이 나와요.</li>
+ </ul>
+</section>
+
+<section id="more">
+ <h2><span class="n">10.</span>추가 기능 제안</h2>
+ <p>아래 기능은 게임을 더 재미있게 만들어요. 위에 있는 것부터 만들면 좋아요. <span class="tag p">제안</span></p>
+ <ol>
+  <li><b>효과음과 배경음악:</b> 미사일, 폭발, 돈 줍는 소리. 휴대폰은 맞을 때 진동도 울려요. (효과음과 진동은 만들었고, 배경음악은 아직이에요)</li>
+  <li><b>데미지 숫자:</b> 몹이나 보스를 맞히면 숫자가 튀어올라요. (만들었어요)</li>
+  <li><b>처음 하는 사람 안내:</b> 처음 시작하면 조작법을 보여줘요. (만들었어요)</li>
+  <li><b>기록판:</b> 최고 단계, 잡은 몹 수, 걸린 시간을 보여줘요. (만들었어요)</li>
+  <li><b>배지 모으기:</b> "첫 보스 잡기", "몹 1,000마리 잡기" 같은 목표를 이루면 배지와 보너스 돈을 받아요.</li>
+  <li><b>무한 모드:</b> 최종 보스를 깨면 열려요. 몹이 끝없이 나오고 얼마나 오래 버티는지 겨뤄요.</li>
+ </ol>
+</section>
+
+<section id="order">
+ <h2><span class="n">11.</span>만든 순서</h2>
+ <p>한 번에 다 만들지 않고, 작게 만들어서 해보고 고치면서 키웠어요. 아래 순서대로 모두 만들었어요.</p>
+ <ol class="done">
+  <li>로봇 움직이기와 미사일 쏘기 (조이스틱, 미사일 버튼, 키보드)</li>
+  <li>몹 2종(꼬마봇, 총알봇)과 하트</li>
+  <li>보스 1마리(드릴 킹), 다음 단계로 넘어가기, 게임 오버</li>
+  <li>돈, 상점, 로봇 5대, 스킬 칸</li>
+  <li>아이템(에너지 코어, 하트 조각, 크래프트 부품), 가방, 자동 저장</li>
+  <li>31단계 전부: 몹 7종, 보스 6마리, 최종 보스</li>
+  <li>소리, 효과, 자연 테마 그래픽, 몹 도감, 난이도, 작은 지도, 이름과 기록판, 화질 자동 조절</li>
+ </ol>
+</section>
+
+<footer>미사일 크래프트 기획서 · 만든이 뚜민 · 버전 261129.02</footer>
+</div>
+</body>
+</html>
